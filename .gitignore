@@ -23,3 +23,6 @@ browser_data/
 # IDE settings
 .vscode/
 .idea/
+
+# Application logs
+logs/
