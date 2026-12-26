@@ -36,3 +36,26 @@ class EnrichmentError(LeadLensError):
 class ConfigurationError(LeadLensError):
     """Raised when application configuration is invalid."""
     pass
+
+class EmptyContentError(CrawlError):
+    """Raised when a webpage contains no usable text."""
+    pass
+
+
+class RateLimitError(CrawlError):
+    """Raised when a website limits requests."""
+    pass
+
+
+class ServerError(CrawlError):
+    """Raised when a website returns a server error."""
+    pass
+
+class UnsafeURLError(CrawlError):
+    """Raised when a URL points to an unsafe destination."""
+    pass
+
+
+class RobotsDeniedError(CrawlError):
+    """Raised when crawling is disallowed by robots.txt."""
+    pass

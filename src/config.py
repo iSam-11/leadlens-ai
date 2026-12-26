@@ -17,11 +17,22 @@ class Settings(BaseSettings):
     max_crawl_depth: int = 2
     page_timeout: int = 30000
 
+    dynamic_content_timeout: int = 5000
+    max_retry_attempts: int = 3
+    retry_min_wait: int = 2
+    retry_max_wait: int = 10
+    crawl_delay_seconds: float = 1.0
+
+    max_pages_per_category: int = 2
+
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore"
     )
 
+    crawler_user_agent: str = "LeadLensAI"
+    robots_timeout_seconds: int = 10
 
 settings = Settings()
+
