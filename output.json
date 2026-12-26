@@ -1,0 +1,57 @@
+{
+    "total_domains": 3,
+    "successful_domains": 3,
+    "failed_domains": 0,
+    "execution_seconds": 24.12,
+    "llm_usage": {
+        "model": "openai/gpt-oss-120b",
+        "total_requests": 3,
+        "prompt_tokens": 2905,
+        "completion_tokens": 1818,
+        "total_tokens": 4723
+    },
+    "search_usage": {
+        "total_searches": 0
+    },
+    "results": [
+        {
+            "domain": "postman.com",
+            "company_name": "Postman",
+            "company_overview": "API engineering for your agents. Move from development to production faster, with higher accuracy and fewer tokens.",
+            "ideal_customer_profile": "Software developers and engineering teams building, testing, and managing APIs, especially those integrating AI agents and requiring secure, automated API workflows.",
+            "contact_emails": [],
+            "leadership": [],
+            "confidence_score": 0.65,
+            "sources": [
+                "https://www.postman.com/"
+            ],
+            "errors": []
+        },
+        {
+            "domain": "supabase.com",
+            "company_name": "Supabase",
+            "company_overview": "Supabase provides an open‑source Postgres development platform that includes authentication, data APIs, realtime capabilities, storage, edge functions, and vector embeddings. It enables developers to quickly build and scale applications without leaving the dashboard.",
+            "ideal_customer_profile": "Developers, startups, and product teams building web, mobile, or AI‑driven applications who need a ready‑to‑use backend with a PostgreSQL database, authentication, realtime data, storage, and serverless functions.",
+            "contact_emails": [],
+            "leadership": [],
+            "confidence_score": 0.65,
+            "sources": [
+                "https://supabase.com/"
+            ],
+            "errors": []
+        },
+        {
+            "domain": "vapi.ai",
+            "company_name": "Vapi",
+            "company_overview": "Vapi offers a unified, API‑native platform for building, testing, and deploying advanced voice AI agents with real‑time monitoring, orchestration, and enterprise‑grade configurability. It targets large enterprises, providing scalability, low‑latency infrastructure, compliance certifications (SOC 2, HIPAA, PCI), and dedicated deployment support.",
+            "ideal_customer_profile": "Large enterprises and Fortune 100 companies that require high‑volume, low‑latency voice AI solutions for customer support, contact centers, or industry‑specific applications, and need compliance, security (SSO, OAuth, RBAC), and dedicated engineering assistance.",
+            "contact_emails": [],
+            "leadership": [],
+            "confidence_score": 0.65,
+            "sources": [
+                "https://vapi.ai/"
+            ],
+            "errors": []
+        }
+    ]
+}
