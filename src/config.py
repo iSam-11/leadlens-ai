@@ -40,5 +40,8 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 2048
     llm_max_retries: int = 3
     llm_timeout_seconds: int = 60
+    tavily_max_results: int = 3
+    max_enrichment_searches: int = 3
+    enrichment_enabled: bool = True
 settings = Settings()
 
