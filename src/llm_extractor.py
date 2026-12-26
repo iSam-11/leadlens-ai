@@ -1,3 +1,5 @@
+import re
+from urllib.parse import urlsplit
 import json
 
 from groq import AsyncGroq
@@ -43,6 +45,101 @@ class LLMExtractor:
 
         self.total_requests = 0
 
+    def validate_leadership(
+        self,
+        profile: CompanyProfile,
+        processed_content: dict
+    ) -> CompanyProfile:
+
+        allowed_sections = {
+            "about",
+            "company",
+            "team",
+            "leadership",
+            "founders",
+            "about-us",
+            "about-postman",
+            "our-team"
+        }
+
+        def normalize(text: str) -> str:
+            return re.sub(
+                r"[^\w]+",
+                " ",
+                text.casefold()
+            ).strip()
+
+        eligible_pages = []
+
+        for page in processed_content.get("pages", []):
+
+            path = urlsplit(
+                page.get("url", "")
+            ).path.strip("/").lower()
+
+            sections = set(path.split("/"))
+
+            if not path or sections.intersection(
+                allowed_sections
+            ):
+                eligible_pages.append(page)
+
+        validated_members = []
+
+        for member in profile.leadership:
+
+            name = normalize(member.name)
+            role = normalize(member.role)
+
+            supported = False
+
+            if name and role:
+
+                for page in eligible_pages:
+
+                    content = normalize(
+                        page.get("content", "")
+                    )
+
+                    for match in re.finditer(
+                        r"\b" + re.escape(name) + r"\b",
+                        content
+                    ):
+
+                        start = max(0, match.start() - 200)
+                        end = match.end() + 200
+
+                        context = content[start:end]
+
+                        if f" {role} " in f" {context} ":
+                            supported = True
+                            break
+
+                    if supported:
+                        break
+
+            if supported:
+
+                member.linkedin_url = None
+
+                validated_members.append(member)
+
+                logger.info(
+                    "Leadership evidence found: %s",
+                    member.name
+                )
+
+            else:
+
+                logger.warning(
+                    "Leadership candidate rejected: %s | %s",
+                    member.name,
+                    profile.domain
+                )
+
+        profile.leadership = validated_members
+
+        return profile
 
     def build_prompt(
         self,
@@ -92,8 +189,8 @@ Return the required JSON object.
         ),
         wait=wait_exponential(
             multiplier=2,
-            min=2,
-            max=10
+            min=15,
+            max=60
         ),
         retry=retry_if_exception_type(
             ExtractionError
@@ -210,7 +307,10 @@ Return the required JSON object.
             profile = CompanyProfile.model_validate(
                 data
             )
-
+            profile = self.validate_leadership(
+                profile,
+                processed_content
+            )
             logger.info(
                 "LLM extraction completed: %s | Tokens: %s",
                 domain,

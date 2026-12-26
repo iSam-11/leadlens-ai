@@ -2,54 +2,89 @@
     "total_domains": 3,
     "successful_domains": 3,
     "failed_domains": 0,
-    "execution_seconds": 24.12,
+    "execution_seconds": 112.61,
     "llm_usage": {
         "model": "openai/gpt-oss-120b",
         "total_requests": 3,
-        "prompt_tokens": 2905,
-        "completion_tokens": 1818,
-        "total_tokens": 4723
+        "prompt_tokens": 14231,
+        "completion_tokens": 2780,
+        "total_tokens": 17011
     },
     "search_usage": {
-        "total_searches": 0
+        "total_searches": 2
     },
     "results": [
         {
             "domain": "postman.com",
             "company_name": "Postman",
-            "company_overview": "API engineering for your agents. Move from development to production faster, with higher accuracy and fewer tokens.",
-            "ideal_customer_profile": "Software developers and engineering teams building, testing, and managing APIs, especially those integrating AI agents and requiring secure, automated API workflows.",
-            "contact_emails": [],
-            "leadership": [],
-            "confidence_score": 0.65,
+            "company_overview": "Postman is an API platform for building and using APIs. Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+            "ideal_customer_profile": "Enterprises, product and engineering teams, and API providers that need a unified platform to design, develop, test, secure, monitor, and distribute APIs, including partner programs across industries such as finance, telecom, healthcare, and technology.",
+            "contact_emails": [
+                "info-jp@postman.com",
+                "info@postman.com"
+            ],
+            "leadership": [
+                {
+                    "name": "Abhinav Asthana",
+                    "role": "CEO and co-founder",
+                    "linkedin_url": null
+                }
+            ],
+            "confidence_score": 0.95,
             "sources": [
-                "https://www.postman.com/"
+                "https://www.postman.com/",
+                "https://www.postman.com/company/about-postman/",
+                "https://www.postman.com/solutions/api-lifecycle-management/",
+                "https://www.postman.com/solutions/partner-api-management/"
             ],
             "errors": []
         },
         {
             "domain": "supabase.com",
             "company_name": "Supabase",
-            "company_overview": "Supabase provides an open‑source Postgres development platform that includes authentication, data APIs, realtime capabilities, storage, edge functions, and vector embeddings. It enables developers to quickly build and scale applications without leaving the dashboard.",
-            "ideal_customer_profile": "Developers, startups, and product teams building web, mobile, or AI‑driven applications who need a ready‑to‑use backend with a PostgreSQL database, authentication, realtime data, storage, and serverless functions.",
-            "contact_emails": [],
+            "company_overview": "Supabase is an open-source Postgres development platform that provides a full backend suite including database, authentication, storage, realtime, edge functions, and vector embeddings. It powers millions of applications for developers, agencies, and enterprises seeking scalable, secure, and developer-friendly infrastructure.",
+            "ideal_customer_profile": "Developers and product teams building web, mobile, or AI applications that need a managed Postgres backend with built‑in auth, realtime, storage, and serverless functions; agencies delivering client projects that require rapid, secure, and maintainable backends; and enterprises or AI agents needing enterprise‑grade security, compliance (SOC 2, HIPAA), and scalability.",
+            "contact_emails": [
+                "abuse@supabase.com",
+                "help-events@supabase.com",
+                "privacy@supabase.com",
+                "security@supabase.com"
+            ],
             "leadership": [],
-            "confidence_score": 0.65,
+            "confidence_score": 0.8,
             "sources": [
-                "https://supabase.com/"
+                "https://supabase.com/",
+                "https://supabase.com/contact-us",
+                "https://supabase.com/contact/sales",
+                "https://supabase.com/company",
+                "https://supabase.com/customers",
+                "https://supabase.com/solutions/agencies",
+                "https://supabase.com/solutions/agents"
             ],
             "errors": []
         },
         {
             "domain": "vapi.ai",
             "company_name": "Vapi",
-            "company_overview": "Vapi offers a unified, API‑native platform for building, testing, and deploying advanced voice AI agents with real‑time monitoring, orchestration, and enterprise‑grade configurability. It targets large enterprises, providing scalability, low‑latency infrastructure, compliance certifications (SOC 2, HIPAA, PCI), and dedicated deployment support.",
-            "ideal_customer_profile": "Large enterprises and Fortune 100 companies that require high‑volume, low‑latency voice AI solutions for customer support, contact centers, or industry‑specific applications, and need compliance, security (SSO, OAuth, RBAC), and dedicated engineering assistance.",
+            "company_overview": "Vapi provides a unified platform for building advanced voice AI agents that can be deployed at enterprise scale, offering real‑time monitoring, API‑native integration, and compliance features such as SOC 2, HIPAA, and PCI. It enables businesses—from startups to Fortune 100 enterprises—to create, test, and launch voice agents quickly, with sub‑500 ms latency and built‑in guardrails to prevent hallucinations.",
+            "ideal_customer_profile": "Enterprises and high‑growth companies that need scalable, compliant voice AI solutions for customer support, sales, or internal workflows, such as contact centers, fintech, healthcare, automotive, and other regulated industries, especially those requiring sub‑500 ms latency, multi‑agent orchestration, and API‑first integration.",
             "contact_emails": [],
-            "leadership": [],
-            "confidence_score": 0.65,
+            "leadership": [
+                {
+                    "name": "Jason Mitura",
+                    "role": "VP of Software Development",
+                    "linkedin_url": null
+                }
+            ],
+            "confidence_score": 0.8,
             "sources": [
-                "https://vapi.ai/"
+                "https://vapi.ai/",
+                "https://vapi.ai/customers",
+                "https://vapi.ai/platform",
+                "https://vapi.ai/sales",
+                "https://vapi.ai/customers/amazon-ring",
+                "https://vapi.ai/pricing",
+                "https://vapi.ai/careers"
             ],
             "errors": []
         }

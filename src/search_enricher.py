@@ -100,17 +100,34 @@ class SearchEnricher:
             if not self.is_linkedin_profile(url):
                 continue
 
-            evidence = self.normalize_text(
-                result.get("title", "")
-                + " "
-                + result.get("content", "")
+          
+
+            title = self.normalize_text(
+                result.get("title") or ""
             )
 
-            if (
-                normalized_name in evidence
-                and normalized_company in evidence
-            ):
+            content = self.normalize_text(
+                result.get("content") or ""
+            )
+
+            evidence = f"{title} {content}"
+
+            name_matches = (
+                 f" {normalized_name} " in f" {title} "
+            )
+
+            company_matches = (
+                f" {normalized_company} " in f" {evidence} "
+            )
+
+            if name_matches and company_matches:
 
                 return url
+
+            logger.debug(
+                "Rejected LinkedIn candidate: %s | %s",
+                name,
+                url
+            )
 
         return None

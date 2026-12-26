@@ -23,7 +23,26 @@ RULES:
 10. Include only publicly listed general business
     contact email addresses.
 11. Include leadership members only when their names
-    and roles are supported by evidence.
+    and roles are explicitly supported by evidence.
+
+    - Prioritize evidence from official company About,
+      Company, Team, Leadership and Founder pages.
+    - Homepage evidence is acceptable only when it
+      explicitly identifies the person as a leader
+      of the target company.
+    - Never extract leadership members from customer
+      stories, case studies, testimonials, product
+      pages or partner pages.
+    - A person's name and role must be explicitly
+      associated with the target company.
+    - Do not infer company affiliation from a person's
+      appearance on the target company's website.
+    - Exclude customers, partners, investors, advisors
+      and employees of other companies.
+    - Always return null for linkedin_url.
+      LinkedIn enrichment is handled separately.
+    - If reliable leadership evidence is unavailable,
+      return an empty leadership list.
 12. Confidence score must be between 0 and 1.
 13. Return only a valid JSON object.
 

@@ -127,9 +127,9 @@ class CrawlManager:
 
                 for link, score in ranked_links:
 
-                    url = canonicalize_url(url)
+                    link = canonicalize_url(link)    
 
-                    if url in visited or url in queued:
+                    if link in visited or link in queued:
                         continue
 
                     category = get_page_category(link)

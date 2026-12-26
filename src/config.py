@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     crawler_user_agent: str = "LeadLensAI"
     robots_timeout_seconds: int = 10
     max_chars_per_page: int = 12000
-    max_total_content_chars: int = 40000
+    max_total_content_chars: int = 20000
     min_content_chars: int = 100
     llm_temperature: float = 0.0
     llm_max_tokens: int = 2048

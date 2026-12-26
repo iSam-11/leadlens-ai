@@ -22,11 +22,19 @@ def calculate_confidence(
     if profile.leadership:
         score += 0.15
 
-    if any(
-        member.linkedin_url
-        for member in profile.leadership
-    ):
-        score += 0.05
+    if profile.leadership:
+
+        matched_profiles = sum(
+        1
+            for member in profile.leadership
+            if member.linkedin_url
+        )
+
+        linkedin_ratio = (
+            matched_profiles / len(profile.leadership)
+        )
+
+        score += 0.05 * linkedin_ratio
 
     if profile.sources:
         score += 0.10
